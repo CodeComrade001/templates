@@ -1,0 +1,93 @@
+# Infrastructure for local development. NOTHING starts by default: every service has a profile, and
+# `docker compose up -d <service>` starts just that service (naming it enables its profile).
+#
+#   docker compose up -d postgres            # only PostgreSQL
+#   docker compose up -d redis rabbitmq      # several at once
+#   docker compose --profile all up -d       # everything
+#   docker compose ps                        # status + health
+#   docker compose logs -f rabbitmq          # follow logs
+#   docker compose stop redis                # stop, KEEP data
+#   docker compose down                      # remove containers, KEEP data (named volumes survive)
+#   docker compose down -v                   # !!! remove containers AND DELETE ALL DATA (volumes) !!!
+
+name: backend-template
+
+services:
+  postgres:
+    profiles: [postgres, all]
+    image: postgres:16-alpine
+    container_name: template-postgres
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: app
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U app -d app']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+    # DATABASE_URL=postgres://app:app@localhost:5432/app
+
+  mongo:
+    profiles: [mongo, all]
+    image: mongo:7
+    container_name: template-mongo
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    # MONGODB_URI=mongodb://localhost:27017/app
+
+  redis:
+    profiles: [redis, all]
+    image: redis:7-alpine
+    container_name: template-redis
+    command: ['redis-server', '--appendonly', 'yes']
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+    # REDIS_URL=redis://localhost:6379
+
+  rabbitmq:
+    profiles: [rabbitmq, all]
+    image: rabbitmq:3.13-management-alpine
+    container_name: template-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: app
+      RABBITMQ_DEFAULT_PASS: app
+    ports:
+      - '5672:5672' # AMQP
+      - '15672:15672' # management UI: http://localhost:15672 (app / app)
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ['CMD', 'rabbitmq-diagnostics', '-q', 'ping']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    # RABBITMQ_URL=amqp://app:app@localhost:5672
+
+volumes:
+  postgres-data:
+  mongo-data:
+  redis-data:
+  rabbitmq-data:

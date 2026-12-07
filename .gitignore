@@ -1,0 +1,289 @@
+
+# ============================================================
+# NODE.JS / JAVASCRIPT / TYPESCRIPT
+# ============================================================
+
+node_modules/
+**/node_modules/
+
+# Package manager caches
+.npm/
+.pnpm-store/
+.yarn/cache/
+.yarn/unplugged/
+.yarn/build-state.yml
+.yarn/install-state.gz
+
+# npm / yarn / pnpm debug logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ============================================================
+# BUILD OUTPUTS / DISTRIBUTION
+# ============================================================
+
+dist/
+**/dist/
+
+build/
+**/build/
+
+out/
+**/out/
+
+lib/
+**/lib/
+
+.next/
+.nuxt/
+.output/
+.svelte-kit/
+.turbo/
+.cache/
+.parcel-cache/
+.vite/
+.esbuild/
+.swc/
+
+# TypeScript generated files
+*.tsbuildinfo
+
+# ============================================================
+# ENVIRONMENT VARIABLES / SECRETS
+# ============================================================
+
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
+# Environment-specific secrets
+.env.local
+.env.development
+.env.production
+.env.test
+.env.staging
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.jks
+*.keystore
+
+# SSH keys
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+*.ppk
+
+# Credentials and secrets
+secrets/
+credentials/
+private/
+*.secret
+*.credentials
+service-account*.json
+
+# ============================================================
+# LOGS
+# ============================================================
+
+*.log
+logs/
+**/logs/
+
+log/
+**/log/
+
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ============================================================
+# TESTING / COVERAGE
+# ============================================================
+
+coverage/
+**/coverage/
+
+.nyc_output/
+jest-coverage/
+test-results/
+playwright-report/
+playwright/.cache/
+cypress/videos/
+cypress/screenshots/
+.mocha/
+
+# ============================================================
+# DATABASES / LOCAL DATA
+# ============================================================
+
+data/
+**/data/
+
+uploads/
+**/uploads/
+
+tmp/
+temp/
+**/tmp/
+**/temp/
+
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.dump
+*.bak
+*.backup
+
+# Local database storage
+mongodb-data/
+postgres-data/
+mysql-data/
+redis-data/
+
+# ============================================================
+# TEMPORARY FILES
+# ============================================================
+
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+*.old
+*.orig
+*.rej
+*~
+
+# OS generated files
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Thumbs.db:encryptable
+Desktop.ini
+$RECYCLE.BIN/
+.Spotlight-V100/
+.Trashes/
+
+# ============================================================
+# EDITORS / IDEs
+# ============================================================
+
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+.idea/
+*.iml
+
+*.sublime-workspace
+*.sublime-project
+
+.history/
+.project
+.classpath
+.settings/
+
+# ============================================================
+# DOCKER / CONTAINER GENERATED DATA
+# ============================================================
+
+.docker/
+docker-data/
+container-data/
+
+# ============================================================
+# FRAMEWORK / TOOL GENERATED FILES
+# ============================================================
+
+.eslintcache
+.stylelintcache
+.prettiercache
+
+# Storybook
+storybook-static/
+
+# Documentation build output
+site/
+docs-build/
+
+# Serverless
+.serverless/
+.aws-sam/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# ============================================================
+# CLOUD / DEPLOYMENT CREDENTIALS
+# ============================================================
+
+.aws/
+.azure/
+.gcloud/
+
+# Deployment state
+.vercel/
+.netlify/
+
+# ============================================================
+# PROCESS / RUNTIME FILES
+# ============================================================
+
+*.pid
+*.pid.lock
+pids/
+*.seed
+
+# ============================================================
+# GENERATED FILES
+# ============================================================
+
+generated/
+**/generated/
+
+*.min.js
+*.min.css
+
+# ============================================================
+# LOCAL DEVELOPMENT CONFIGURATION
+# ============================================================
+
+.envrc
+.direnv/
+
+# Local configuration overrides
+config.local.*
+*.local.json
+*.local.yaml
+*.local.yml
+
+# ============================================================
+# OPTIONAL: LOCAL CERTIFICATES / HTTPS
+# ============================================================
+
+certs/
+certificates/
+ssl/
