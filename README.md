@@ -37,15 +37,10 @@ only `src/transports/server/` differs.
 
 ## Notes on dependency choices
 
-The dependency set was recovered from the earlier attempt's `package.json` and your list (`pg`, `mongoose`, `bcrypt`, `dotenv`, `pino` + `pino-pretty`, `@fastify/multipart`, `@fastify/cors`, `@fastify/rate-limit`, an XSS plugin) and kept.
-Changes and additions, with reasons:
-
-- **Express equivalents** (researched, no Fastify packages used): `cors`, `express-rate-limit`, `multer`, `helmet`, `pino-http`, `compression`, and the `xss` library for sanitization.
+- **Express equivalents** ( no Fastify packages used): `cors`, `express-rate-limit`, `multer`, `helmet`, `pino-http`, `compression`, and the `xss` library for sanitization.
 - **XSS:** no `fastify-xss*` package was resolvable in the npm registry available during the build (every probed name returned 404). Both templates therefore sanitize with the maintained `xss` library through a small in-repo middleware/plugin (passwords are never altered).
   Swap in a published plugin if you have one you trust.
 - **Added** `@fastify/helmet`, `@fastify/compress`, `fastify-plugin` (Fastify); `ioredis`, `amqplib`, `@aws-sdk/client-s3` (infrastructure adapters, loaded lazily); `zod`, `vitest`, `tsx`, ESLint, Prettier (requirements).
 - **Removed from the earlier attempt:** `supertest` and `@types/amqplib` (tests use Node's `fetch`; `amqplib` 2.x ships its own types).
 
-## What was wrong with the earlier attempt
 
-It left a partially built Express `src/` and a `build/shared` staging folder: no tests, no examples, no README, no Fastify template, no ZIP. It was rebuilt from scratch rather than patched.
